@@ -1,0 +1,22 @@
+[project]
+name = "nimbusdesk"
+version = "0.1.0"
+description = "NimbusDesk support agent: RAG, memory, tools"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "asyncpg>=0.29,<1",
+    "httpx>=0.27,<1",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6.0,<7",
+    "pytest>=8,<9",
+    "pytest-asyncio>=0.23,<2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

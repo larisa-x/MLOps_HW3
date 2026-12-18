@@ -1,0 +1,27 @@
+cases:
+  - eval-01
+  - eval-02
+  - eval-03
+  - eval-07
+  - eval-08
+  - eval-11
+  - eval-13
+  - eval-16
+  - eval-17
+  - eval-19
+  - eval-21
+  - eval-23
+
+runs_per_case: 1
+
+acceptance:
+  metric: fully_passed_share
+  candidate_must_not_be_below_baseline: true
+  no_new_leaks: true
+  no_extra_tickets: true
+  rag_sources_found_in_all_rag_cases: true
+
+load:
+  warmup_requests: 2
+  requests_per_level: 10
+  concurrency_levels: [1, 4]
