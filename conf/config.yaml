@@ -19,8 +19,8 @@ retrieval:
 runtime:
   max_steps: 6
   max_tool_calls: 6
-  request_timeout_s: 90
-  llm_timeout_s: 40
+  request_timeout_s: 150
+  llm_timeout_s: 60
   max_parallel: 4
   max_input_bytes: 24000
   domain_retries: 3

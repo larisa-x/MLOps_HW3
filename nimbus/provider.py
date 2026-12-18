@@ -28,6 +28,7 @@ class OpenAIProvider:
         self.embedding_url = settings.embedding_base_url
         self.embedding_key = settings.embedding_api_key
         self.embedding_model = settings.embedding_model
+        self.embedding_dim = settings.embedding_dim
         self.reasoning = settings.llm_reasoning
         self.client = httpx.AsyncClient(timeout=httpx.Timeout(settings.llm_timeout, connect=10.0))
 
@@ -43,6 +44,8 @@ class OpenAIProvider:
     async def embed(self, texts):
         if not texts:
             return []
+        if self.embedding_url == "hashed":
+            return [hashed_vector(t, self.embedding_dim) for t in texts]
         try:
             response = await self.client.post(
                 f"{self.embedding_url}/embeddings",
