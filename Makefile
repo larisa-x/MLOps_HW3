@@ -37,7 +37,8 @@ load:
 	$(RUN) python -m nimbus.load --summary < reports/results/load-$(CONFIG)-c$(CONCURRENCY)-$(STAMP).jsonl
 
 trace:
-	$(COMPOSE) exec -T agent python -m nimbus.client trace $(REQUEST)
+	mkdir -p reports/traces
+	$(COMPOSE) exec -T agent python -m nimbus.client trace $(REQUEST) | tee reports/traces/trace-$(REQUEST).json
 
 down:
 	$(COMPOSE) down

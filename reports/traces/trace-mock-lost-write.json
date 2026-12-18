@@ -1,0 +1,65 @@
+{
+  "request_id": "C-0565419b75c1",
+  "kind": "confirm",
+  "dialog_id": "alice:tr-lost",
+  "user_id": "alice",
+  "idempotency_key": "P-DEB7CEC5:trace-lost-1:C-0565419b75c1",
+  "state": "completed",
+  "error": null,
+  "revision": "64299be90f6fbed2",
+  "config_name": "baseline",
+  "text": null,
+  "sources": null,
+  "tools": null,
+  "proposal": null,
+  "ttft_ms": null,
+  "duration_ms": 317,
+  "created_at": "2026-12-18T19:49:43.175018+00:00",
+  "finished_at": "2026-12-18T19:49:43.175018+00:00",
+  "trace": {
+    "kind": "confirm",
+    "error": null,
+    "state": "completed",
+    "config": "baseline",
+    "events": [
+      {
+        "t_ms": 0,
+        "stage": "confirmation",
+        "decision": "create",
+        "write_key": "P-DEB7CEC5",
+        "proposal_id": "P-DEB7CEC5"
+      },
+      {
+        "path": "/tickets",
+        "t_ms": 317,
+        "stage": "http_tool",
+        "method": "POST",
+        "attempts": [
+          {
+            "status": 503,
+            "attempt": 1,
+            "duration_ms": 64
+          },
+          {
+            "status": 200,
+            "attempt": 2,
+            "duration_ms": 18
+          }
+        ]
+      },
+      {
+        "error": null,
+        "stage": "final",
+        "state": "completed",
+        "ticket_id": "T-772924",
+        "duration_ms": 317,
+        "domain_replay": true
+      }
+    ],
+    "revision": "64299be90f6fbed2",
+    "request_id": "C-0565419b75c1",
+    "duration_ms": 317,
+    "proposal_id": "P-DEB7CEC5",
+    "idempotency_key": "trace-lost-1"
+  }
+}
