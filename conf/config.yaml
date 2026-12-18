@@ -6,7 +6,7 @@ data:
 
 model:
   temperature: 0
-  max_output_tokens: 600
+  max_output_tokens: 4000
 
 retrieval:
   chunk_chars: 400

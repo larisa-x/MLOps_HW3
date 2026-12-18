@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 
 import httpx
@@ -36,7 +37,7 @@ class OpenAIProvider:
         await self.client.aclose()
 
     def _headers(self, key):
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", **json.loads(os.environ.get("LLM_EXTRA_HEADERS", "{}"))}
         if key:
             headers["Authorization"] = f"Bearer {key}"
         return headers
