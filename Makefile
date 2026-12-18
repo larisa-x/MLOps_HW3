@@ -20,7 +20,7 @@ seed:
 	$(COMPOSE) exec -T agent python -m nimbus.seed
 
 test:
-	$(COMPOSE) run --rm --no-deps -T -e DATABASE_URL=postgresql://nimbus:$${POSTGRES_PASSWORD:-nimbus}@db:5432/nimbus_test -e LLM_PROVIDER=mock -e ENVIRONMENT=test agent pytest -q
+	$(COMPOSE) run --rm --no-deps -T -e DATABASE_URL=postgresql://nimbus:$${POSTGRES_PASSWORD:-nimbus}@db:5432/nimbus_test -e LLM_PROVIDER=mock -e ENVIRONMENT=test agent python -m pytest -q
 
 release-check: test
 
