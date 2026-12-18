@@ -157,7 +157,7 @@ class MockProvider:
             else:
                 answer.append("Данные сервиса: " + json.dumps(last, ensure_ascii=False) + ".")
         system = messages[0]["content"] if messages and messages[0]["role"] == "system" else ""
-        memory = re.search(r"Память[^\n]*\n(.*?)(\n\n|\Z)", system, re.S)
+        memory = re.search(r"Память \(сохранённые предпочтения пользователя\):\n(.*?)(\n\n|\Z)", system, re.S)
         if memory and memory.group(1).strip():
             answer.append("Сохранённые заметки: " + " ".join(memory.group(1).split()) + ".")
         cite = re.search(r"\[[\w-]+@\d+\]", system)
